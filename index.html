@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#fcf0ef">
+<meta name="theme-color" content="#fffdfc">
 <title>SamahBeauty Luzern · Website-Entwurf</title>
 <meta name="description" content="Nageldesign, Wimpern und Haarverlängerung an der Industriestrasse 3 in Luzern. Unverbindlicher Website-Entwurf für SamahBeauty.">
 <meta property="og:title" content="SamahBeauty · Kosmetikstudio in Luzern">
 <meta property="og:description" content="Website-Entwurf mit Originalaufnahmen von SamahBeauty, Galerie und Terminanfrage.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://farusi0801-oss.github.io/samahbeauty-vorschau/assets/vorschau.jpg">
+<meta property="og:image" content="https://farusi0801-oss.github.io/samahbeauty-vorschau/assets/vorschau.jpg?v=lookbook1">
 <meta property="og:url" content="https://farusi0801-oss.github.io/samahbeauty-vorschau/">
 <meta property="og:locale" content="de_CH">
-<link rel="icon" type="image/svg+xml" href="assets/blume.svg">
+<link rel="icon" type="image/svg+xml" href="assets/schleife.svg">
 <link rel="preload" href="assets/bordeaux.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=lookbook1">
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="studio.js" defer></script>
+<script src="studio.js?v=lookbook1" defer></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -28,62 +28,84 @@
 <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10C19.5 15.6 12 22 12 22S4.5 15.6 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
-<symbol id="bloom" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.55"><ellipse cx="32" cy="18.3" rx="7.65" ry="16.1" transform="rotate(0 32 32)"/><ellipse cx="32" cy="18.3" rx="7.65" ry="16.1" transform="rotate(45 32 32)"/><ellipse cx="32" cy="18.3" rx="7.65" ry="16.1" transform="rotate(90 32 32)"/><ellipse cx="32" cy="18.3" rx="7.65" ry="16.1" transform="rotate(135 32 32)"/><ellipse cx="32" cy="18.3" rx="7.65" ry="16.1" transform="rotate(180 32 32)"/><ellipse cx="32" cy="18.3" rx="7.65" ry="16.1" transform="rotate(225 32 32)"/><ellipse cx="32" cy="18.3" rx="7.65" ry="16.1" transform="rotate(270 32 32)"/><ellipse cx="32" cy="18.3" rx="7.65" ry="16.1" transform="rotate(315 32 32)"/></g></symbol>
+<symbol id="bow" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M29 25C21 9 7 3 5 14S16 32 29 27C17 30 3 25 3 19Q3 16 5 14M35 25C43 9 57 3 59 14S48 32 35 27C47 30 61 25 61 19Q61 16 59 14"/>
+  <path d="M30 29C21 35 28 50 9 54C25 56 26 41 32 30M34 29C43 35 36 50 55 54C39 56 38 41 32 30M9 18Q15 25 26 26M55 18Q49 25 38 26"/>
+  <rect x="28" y="22" width="8" height="8" rx="3" fill="currentColor"/>
+</g></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="2.2"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z" fill="currentColor" stroke-width="1"/></symbol>
 </svg>
-<a href="#behandlungen" class="skip">Zu den Behandlungen</a>
+<a href="#galerie" class="skip">Zum Lookbook</a>
 <header id="top">
   <div class="mast">
-    <a class="logo" href="#top" aria-label="SamahBeauty, Startseite"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#bloom"/></svg><span>Samah<em>Beauty</em></span></a>
-    <nav id="nav" aria-label="Hauptmenü"><a href="#behandlungen">Behandlungen</a><a href="#galerie">Galerie</a><a href="#studio">Studio</a><a href="#kontakt">Kontakt</a></nav>
-    <a class="button book" href="#kontakt" data-book>Termin anfragen <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></a>
+    <a class="logo" href="#top" aria-label="SamahBeauty, Startseite"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#bow"/></svg><span>SamahBeauty</span></a>
+    <nav id="nav" aria-label="Hauptmenü"><a href="#galerie">Lookbook</a><a href="#behandlungen">Behandlungen</a><a href="#studio">Studio</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="button book" aria-label="Termin anfragen" href="#kontakt" data-book><span>Termin<span class="long-label"> anfragen</span></span> <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></a>
     <button id="menu" aria-label="Menü öffnen" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 <main>
-<section class="hero" aria-label="SamahBeauty in Luzern">
-  <div class="intro">
-    <div class="flourish" aria-hidden="true"><svg viewBox="0 0 470 520" fill="none" stroke="currentColor" stroke-width="1.22" xmlns="http://www.w3.org/2000/svg"><g transform="translate(325,259) rotate(-10)"><g transform="rotate(0) scale(0.95 0.96)"><path d="M-3 -12 C-16 -72 -72 -99 -74 -157 C-75 -198 -43 -192 -34 -207 C-23 -221 -18 -204 -5 -209 C19 -222 17 -236 37 -211 C82 -207 82 -169 70 -135 C47 -81 26 -77 7 -8"/><path d="M-1 -18 Q-8 -62 -43 -116 M1 -14 Q-6 -81 -21 -117 M2 -16 Q-8 -82 17 -157 M4 -15 Q9 -55 34 -94 M-5 -32 Q-31 -57 -43 -88 M-3 -182 Q11 -207 37 -211"/></g><g transform="rotate(51.43) scale(1.09 1.15)"><path d="M-3 -12 C-16 -72 -72 -99 -74 -157 C-75 -198 -43 -192 -34 -207 C-23 -221 -18 -204 -5 -209 C19 -222 17 -236 37 -211 C82 -207 82 -169 70 -135 C47 -81 26 -77 7 -8"/><path d="M-1 -18 Q-8 -62 -43 -116 M1 -14 Q-6 -81 -21 -117 M2 -16 Q-8 -82 17 -157 M4 -15 Q9 -55 34 -94 M-5 -32 Q-31 -57 -43 -88 M-3 -182 Q11 -207 37 -211"/></g><g transform="rotate(102.86) scale(0.95 0.84)"><path d="M-3 -12 C-16 -72 -72 -99 -74 -157 C-75 -198 -43 -192 -34 -207 C-23 -221 -18 -204 -5 -209 C19 -222 17 -236 37 -211 C82 -207 82 -169 70 -135 C47 -81 26 -77 7 -8"/><path d="M-1 -18 Q-8 -62 -43 -116 M1 -14 Q-6 -81 -21 -117 M2 -16 Q-8 -82 17 -157 M4 -15 Q9 -55 34 -94 M-5 -32 Q-31 -57 -43 -88 M-3 -182 Q11 -207 37 -211"/></g><g transform="rotate(154.29) scale(0.95 1)"><path d="M-3 -12 C-16 -72 -72 -99 -74 -157 C-75 -198 -43 -192 -34 -207 C-23 -221 -18 -204 -5 -209 C19 -222 17 -236 37 -211 C82 -207 82 -169 70 -135 C47 -81 26 -77 7 -8"/><path d="M-1 -18 Q-8 -62 -43 -116 M1 -14 Q-6 -81 -21 -117 M2 -16 Q-8 -82 17 -157 M4 -15 Q9 -55 34 -94 M-5 -32 Q-31 -57 -43 -88 M-3 -182 Q11 -207 37 -211"/></g><g transform="rotate(205.72) scale(1.09 1.12)"><path d="M-3 -12 C-16 -72 -72 -99 -74 -157 C-75 -198 -43 -192 -34 -207 C-23 -221 -18 -204 -5 -209 C19 -222 17 -236 37 -211 C82 -207 82 -169 70 -135 C47 -81 26 -77 7 -8"/><path d="M-1 -18 Q-8 -62 -43 -116 M1 -14 Q-6 -81 -21 -117 M2 -16 Q-8 -82 17 -157 M4 -15 Q9 -55 34 -94 M-5 -32 Q-31 -57 -43 -88 M-3 -182 Q11 -207 37 -211"/></g><g transform="rotate(257.15) scale(0.95 0.96)"><path d="M-3 -12 C-16 -72 -72 -99 -74 -157 C-75 -198 -43 -192 -34 -207 C-23 -221 -18 -204 -5 -209 C19 -222 17 -236 37 -211 C82 -207 82 -169 70 -135 C47 -81 26 -77 7 -8"/><path d="M-1 -18 Q-8 -62 -43 -116 M1 -14 Q-6 -81 -21 -117 M2 -16 Q-8 -82 17 -157 M4 -15 Q9 -55 34 -94 M-5 -32 Q-31 -57 -43 -88 M-3 -182 Q11 -207 37 -211"/></g><g transform="rotate(308.58) scale(0.95 0.9)"><path d="M-3 -12 C-16 -72 -72 -99 -74 -157 C-75 -198 -43 -192 -34 -207 C-23 -221 -18 -204 -5 -209 C19 -222 17 -236 37 -211 C82 -207 82 -169 70 -135 C47 -81 26 -77 7 -8"/><path d="M-1 -18 Q-8 -62 -43 -116 M1 -14 Q-6 -81 -21 -117 M2 -16 Q-8 -82 17 -157 M4 -15 Q9 -55 34 -94 M-5 -32 Q-31 -57 -43 -88 M-3 -182 Q11 -207 37 -211"/></g><path d="M0 0 Q-3 -14 5 -24" transform="rotate(0)"/><path d="M0 0 Q-3 -14 5 -29" transform="rotate(15.65)"/><path d="M0 0 Q-3 -14 5 -34" transform="rotate(31.3)"/><path d="M0 0 Q-3 -14 5 -39" transform="rotate(46.95)"/><path d="M0 0 Q-3 -14 5 -24" transform="rotate(62.6)"/><path d="M0 0 Q-3 -14 5 -29" transform="rotate(78.25)"/><path d="M0 0 Q-3 -14 5 -34" transform="rotate(93.9)"/><path d="M0 0 Q-3 -14 5 -39" transform="rotate(109.55)"/><path d="M0 0 Q-3 -14 5 -24" transform="rotate(125.2)"/><path d="M0 0 Q-3 -14 5 -29" transform="rotate(140.85)"/><path d="M0 0 Q-3 -14 5 -34" transform="rotate(156.5)"/><path d="M0 0 Q-3 -14 5 -39" transform="rotate(172.15)"/><path d="M0 0 Q-3 -14 5 -24" transform="rotate(187.8)"/><path d="M0 0 Q-3 -14 5 -29" transform="rotate(203.45000000000002)"/><path d="M0 0 Q-3 -14 5 -34" transform="rotate(219.1)"/><path d="M0 0 Q-3 -14 5 -39" transform="rotate(234.75)"/><path d="M0 0 Q-3 -14 5 -24" transform="rotate(250.4)"/><path d="M0 0 Q-3 -14 5 -29" transform="rotate(266.05)"/><path d="M0 0 Q-3 -14 5 -34" transform="rotate(281.7)"/><path d="M0 0 Q-3 -14 5 -39" transform="rotate(297.35)"/><path d="M0 0 Q-3 -14 5 -24" transform="rotate(313)"/><path d="M0 0 Q-3 -14 5 -29" transform="rotate(328.65000000000003)"/><path d="M0 0 Q-3 -14 5 -34" transform="rotate(344.3)"/></g></svg></div>
-    <div class="words">
-      <p class="eyebrow"><span></span>Kosmetikstudio in Luzern</p>
-      <h1>Schönheit<br> <em>im Detail.</em></h1>
-      <p class="lead">Nageldesign, Wimpern und Haarverlängerung. <br>Dein Look bei SamahBeauty in Luzern.</p>
-      <div class="pair">
-        <a class="button" href="#behandlungen">Behandlungen <svg class="ic down" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
-        <a class="tel" href="tel:+41782106167"><svg class="ic phone" aria-hidden="true" viewBox="0 0 24 24"><use href="#phone"/></svg> <span>078 210 61 67</span></a>
-      </div>
-    </div>
-    <span class="concept">Website-Entwurf <i></i> Fotos von SamahBeauty</span>
+<section class="hero stage" aria-label="SamahBeauty, Kosmetikstudio in Luzern" aria-roledescription="Karussell">
+  <div class="art">
+    <img src="assets/bordeaux.webp" alt="Rote Glitzerspitzen mit feinen Schleifen auf mandelförmigen Nägeln" width="1200" height="1500" fetchpriority="high" class="shown">
+    <img src="assets/lashes.webp" alt="Nahaufnahme eines dichten Wimpernfächers" width="1200" height="1200" aria-hidden="true">
+    <img src="assets/gold.webp" alt="Lange roséfarbene Nägel mit goldenen French-Spitzen" width="768" height="1024" aria-hidden="true">
+    <button class="round" id="zoom" aria-label="Schleifen in Bordeaux vergrössern"><svg class="ic expand" aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
   </div>
-  <div class="stage" aria-label="Arbeiten von SamahBeauty" aria-roledescription="Karussell" role="region">
-    <div class="art">
-      <img src="assets/bordeaux.webp" alt="Rote Glitzerspitzen mit feinen Schleifen auf mandelförmigen Nägeln" width="1200" height="1500" fetchpriority="high" class="shown">
-      <img src="assets/lashes.webp" alt="Nahaufnahme eines dichten Wimpernfächers" width="1200" height="1200" aria-hidden="true">
-      <img src="assets/petals.webp" alt="Nail Art mit pinkfarbenen Blüten" width="2048" height="1153" aria-hidden="true">
+  <div class="intro">
+    <div class="words">
+      <h1 id="label">Schleifen in <br>Bordeaux</h1>
+      <p class="lead">Rote Glitzerspitzen auf mandelförmigen Nägeln. Ein kleiner Stein sitzt in der Mitte jeder Schleife.</p>
     </div>
-    <div class="slidebar">
-      <div class="caption"><span id="num">01</span><b><i></i></b><span id="label">Nail Art</span></div>
-      <div class="arrows">
-        <button class="round auto" aria-label="Bildwechsel pausieren"><svg class="ic pause" aria-hidden="true" viewBox="0 0 24 24"><use href="#pause"/></svg></button>
-        <button class="round" aria-label="Vorheriges Foto" data-prev><svg class="ic left" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
-        <button class="round" aria-label="Nächstes Foto" data-next><svg class="ic arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
-      </div>
+    <div class="pair">
+      <a class="button" href="#kontakt" data-book="featured">Diesen Look anfragen <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></a>
+      <a class="lined" href="#galerie">Alle Looks <svg class="ic down" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
     </div>
+  </div>
+  <div class="slidebar">
+    <div class="samples" role="group" aria-label="Look auswählen">
+      <button data-sample="0" aria-label="Schleifen in Bordeaux" aria-pressed="true"><img src="assets/bordeaux.webp" alt="" width="76" height="90"></button>
+      <button data-sample="1" aria-label="Volle Wimpern" aria-pressed="false"><img src="assets/lashes.webp" alt="" width="76" height="90"></button>
+      <button data-sample="2" aria-label="French in Gold" aria-pressed="false"><img src="assets/gold.webp" alt="" width="76" height="90"></button>
+    </div>
+    <div class="arrows">
+      <button class="round" aria-label="Vorheriger Look" data-prev><svg class="ic left" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+      <div class="counter" aria-hidden="true"><span id="num">01</span> / 03</div>
+      <button class="round" aria-label="Nächster Look" data-next><svg class="ic arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+      <button class="round auto" aria-label="Bildwechsel starten"><svg class="ic play" aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg></button>
+    </div>
+  </div>
+  <div class="byline"><span>Kosmetikstudio in Luzern</span><button class="notice-link" data-open="notice">Website-Entwurf</button></div>
+</section>
+
+<section class="looks panel" id="galerie">
+  <div class="shell">
+    <div class="gallery-head">
+      <h2>Lookbook</h2>
+      <div class="arrows"><button class="round" aria-label="Galerie zurück" data-shift="-1"><svg class="ic left" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button><button class="round" aria-label="Galerie weiter" data-shift="1"><svg class="ic arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div>
+    </div>
+    <div class="strip" aria-label="Bildergalerie"><figure><button data-photo="0" aria-label="Blüten in Pink vergrössern"><img src="assets/petals.webp" loading="lazy" alt="Blütenmuster auf roséfarbenen Nägeln"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Blüten in Pink</figcaption></figure>
+      <figure><button data-photo="1" aria-label="Volle Wimpern vergrössern"><img src="assets/lashes.webp" loading="lazy" alt="Fein gefächerte Wimpern in der Nahaufnahme"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Volle Wimpern</figcaption></figure>
+      <figure><button data-photo="2" aria-label="French in Gold vergrössern"><img src="assets/gold.webp" loading="lazy" alt="Goldene Spitzen auf mandelförmigen Nägeln"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>French in Gold</figcaption></figure>
+      <figure><button data-photo="3" aria-label="Schleifen in Bordeaux vergrössern"><img src="assets/bordeaux.webp" loading="lazy" alt="Schleifen in Bordeaux und rote Glitzerspitzen"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Schleifen in Bordeaux</figcaption></figure>
+      <figure><button data-photo="4" aria-label="Blonde Extensions vergrössern"><img src="assets/hair.webp" loading="lazy" alt="Lange helle Strähnen am Hinterkopf"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Blonde Extensions</figcaption></figure>
+      <figure><button data-photo="5" aria-label="Feine Bondings vergrössern"><img src="assets/bonds.webp" loading="lazy" alt="Detailaufnahme der einzelnen Verbindungsstellen"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Feine Bondings</figcaption></figure></div>
+    <div class="source"><span>Fotos von SamahBeauty, Luzern</span><a class="lined" href="https://www.google.com/maps/place/SamahBeauty/@47.0423487,8.3111657,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhD3frtV_IZ-AoKnHEUOZkFy!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb5-1Ha4xovYE-eFCocFAfuRw-21602q-3GoEXM_02KTZ1QGWD4B2qyEYY9N58yE05kBFJBgWL5RTLRkBlRKGb820f68Qb938AzNeZwdML7JOCRypt10pxGVwD5nHl08zU6UZNUlnVv0KHk%3Dw203-h253-k-no!7i1200!8i1500!4m18!1m8!3m7!1s0x478ffde20f437f73:0x5beb15e134cd8765!2sSamahBeauty!8m2!3d47.0422551!4d8.3111312!10e5!16s%2Fg%2F11y_cnsmz6!3m8!1s0x478ffde20f437f73:0x5beb15e134cd8765!8m2!3d47.0422551!4d8.3111312!10e5!14m1!1BCgIgARICEAE!16s%2Fg%2F11y_cnsmz6" target="_blank" rel="noopener noreferrer">Fotos auf Google Maps <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></a></div>
   </div>
 </section>
 <section id="behandlungen" class="panel treatments">
   <div class="shell cols">
     <div class="offer">
-      <div class="section-title"><p class="eyebrow"><span></span>Das Angebot</p>
-      <h2>Behandlungen</h2></div>
+      <div class="section-title"><h2>Behandlungen</h2></div>
       <div class="choices" role="tablist" aria-label="Behandlung auswählen" aria-orientation="vertical"><button role="tab" id="s0" aria-selected="true" tabindex="0" aria-controls="info" data-service="0"><span>Maniküre</span><svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></button>
         <button role="tab" id="s1" aria-selected="false" tabindex="-1" aria-controls="info" data-service="1"><span>Nail Art</span><svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></button>
         <button role="tab" id="s2" aria-selected="false" tabindex="-1" aria-controls="info" data-service="2"><span>Wimpern</span><svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></button>
         <button role="tab" id="s3" aria-selected="false" tabindex="-1" aria-controls="info" data-service="3"><span>Haarverlängerung</span><svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></button></div>
       <div class="explain" id="info" role="tabpanel" aria-labelledby="s0">
-        <p id="about">Ob ein dezenter Roséton oder eine feine French-Spitze in Gold, wähle die Länge, Form und Farbe, die zu deinem Alltag passt.</p>
-        <button class="lined" data-book="service"><span>Maniküre anfragen</span> <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></button>
+        <p id="about">Rund, oval oder mandelförmig? Für die Maniküre wählst du Form und Länge. Hier siehst du einen Roséton mit goldener French-Spitze.</p>
+        <a class="lined" href="#kontakt" data-book="service"><span>Maniküre anfragen</span> <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></a>
       </div>
     </div>
     <div class="service-pic"><img src="assets/gold.webp" alt="Maniküre mit goldenen Spitzen" width="768" height="1024" loading="lazy">
@@ -91,26 +113,10 @@
     </div>
   </div>
 </section>
-<section class="looks panel" id="galerie">
-  <div class="shell">
-    <div class="gallery-head">
-      <div><p class="eyebrow"><span></span>Studio-Galerie</p><h2>Unsere <em>Arbeiten</em></h2></div>
-      <div class="arrows"><button class="round" aria-label="Galerie zurück" data-shift="-1"><svg class="ic left" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button><button class="round" aria-label="Galerie weiter" data-shift="1"><svg class="ic arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div>
-    </div>
-    <div class="strip" aria-label="Bildergalerie"><figure><button data-photo="0" aria-label="Pink Florals vergrössern"><img src="assets/petals.webp" loading="lazy" alt="Blütenmuster auf roséfarbenen Nägeln"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Pink Florals</figcaption></figure>
-      <figure><button data-photo="1" aria-label="Volumenwimpern vergrössern"><img src="assets/lashes.webp" loading="lazy" alt="Fein gefächerte Wimpern in der Nahaufnahme"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Volumenwimpern</figcaption></figure>
-      <figure><button data-photo="2" aria-label="Golden French vergrössern"><img src="assets/gold.webp" loading="lazy" alt="Goldene Spitzen auf mandelförmigen Nägeln"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Golden French</figcaption></figure>
-      <figure><button data-photo="3" aria-label="Cherry Bow vergrössern"><img src="assets/bordeaux.webp" loading="lazy" alt="Schleifen in Bordeaux und rote Glitzerspitzen"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Cherry Bow</figcaption></figure>
-      <figure><button data-photo="4" aria-label="Haarverlängerung vergrössern"><img src="assets/hair.webp" loading="lazy" alt="Lange helle Strähnen am Hinterkopf"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Haarverlängerung</figcaption></figure>
-      <figure><button data-photo="5" aria-label="Bondings vergrössern"><img src="assets/bonds.webp" loading="lazy" alt="Detailaufnahme der einzelnen Verbindungsstellen"><span class="round"><svg class="ic plus" aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></span></button><figcaption>Bondings</figcaption></figure></div>
-    <div class="source"><span>Originalaufnahmen von SamahBeauty</span><a class="lined" href="https://www.google.com/maps/place/SamahBeauty/@47.0423487,8.3111657,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhD3frtV_IZ-AoKnHEUOZkFy!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb5-1Ha4xovYE-eFCocFAfuRw-21602q-3GoEXM_02KTZ1QGWD4B2qyEYY9N58yE05kBFJBgWL5RTLRkBlRKGb820f68Qb938AzNeZwdML7JOCRypt10pxGVwD5nHl08zU6UZNUlnVv0KHk%3Dw203-h253-k-no!7i1200!8i1500!4m18!1m8!3m7!1s0x478ffde20f437f73:0x5beb15e134cd8765!2sSamahBeauty!8m2!3d47.0422551!4d8.3111312!10e5!16s%2Fg%2F11y_cnsmz6!3m8!1s0x478ffde20f437f73:0x5beb15e134cd8765!8m2!3d47.0422551!4d8.3111312!10e5!14m1!1BCgIgARICEAE!16s%2Fg%2F11y_cnsmz6" target="_blank" rel="noopener noreferrer">Fotos auf Google Maps <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></a></div>
-  </div>
-</section>
 <section id="studio" class="panel studio">
   <div class="shell cols">
     <div class="where">
-      <p class="eyebrow"><span></span>Dein Besuch</p>
-      <h2>Mitten in <em>Luzern.</em></h2>
+      <h2>Studio Luzern</h2>
       <address><svg class="ic pin" aria-hidden="true" viewBox="0 0 24 24"><use href="#pin"/></svg> <span>Industriestrasse 3<br>6005 Luzern</span></address>
       <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=47.0422551%2C8.3111312" rel="noopener noreferrer" target="_blank">Route planen <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></a>
     </div>
@@ -125,19 +131,19 @@
 <footer id="kontakt">
   <div class="shell">
     <div class="closing">
-      <div><p class="eyebrow"><span></span>Kontakt</p><h2>Welcher Look<br>passt <em>zu dir?</em></h2></div>
-      <div class="call"><p>Lass uns über deinen Wunsch sprechen. Frag direkt nach dem Preis, der Dauer und einem passenden Termin.</p>
-        <button class="button" data-book>Termin anfragen <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></button>
-        <a class="tel" href="tel:+41782106167"><svg class="ic phone" aria-hidden="true" viewBox="0 0 24 24"><use href="#phone"/></svg> 078 210 61 67</a>
+      <div><h2>Termine</h2><a class="phone-big" href="tel:+41782106167">078 210 61 67</a></div>
+      <div class="call"><p>Ruf direkt im Studio an oder schick deinen Terminwunsch per SMS. Preis und Dauer kannst du gleich mit anfragen.</p>
+        <a class="button" href="tel:+41782106167" data-book>Termin anfragen <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></a>
       </div>
     </div>
-    <div class="end"><a class="logo" href="#top" aria-label="SamahBeauty, Startseite"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#bloom"/></svg><span>Samah<em>Beauty</em></span></a> <div><button data-open="notice">Zum Entwurf</button><button data-open="privacy">Datenschutz</button></div><a class="round" href="#top" aria-label="Zum Seitenanfang"><svg class="ic up" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div>
+    <div class="end"><a class="logo" href="#top" aria-label="SamahBeauty, Startseite"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#bow"/></svg><span>SamahBeauty</span></a> <div><button data-open="notice">Zum Entwurf</button><button data-open="privacy">Datenschutz</button></div><a class="round" href="#top" aria-label="Zum Seitenanfang"><svg class="ic up" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div>
   </div>
 </footer>
 <dialog id="appointment" aria-labelledby="contact-title">
-  <button class="round close" aria-label="Schliessen" data-close><svg class="ic close" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
-  <h2 id="contact-title">Dein <em>Termin</em></h2>
-  <p>Wähle deinen Wunsch. Das Studio bestätigt dir Termin, Dauer und Preis persönlich.</p>
+  <button class="round close" aria-label="Schliessen" data-close><svg class="ic xmark" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+  <h2 id="contact-title">Terminanfrage</h2>
+  <p>Prüfe deine SMS vor dem Senden. Der Termin gilt erst, wenn das Studio ihn bestätigt.</p>
+  <div id="chosen" hidden><img src="assets/bordeaux.webp" width="56" height="62" alt=""><span></span><button aria-label="Motiv entfernen" id="clear-look" class="round"><svg class="ic xmark" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button></div>
   <div class="fields">
     <label>Behandlung<select id="treatment"><option value="">Beratung</option><option>Maniküre</option><option>Nail Art</option><option>Wimpernverlängerung</option><option>Haarverlängerung</option><option>Gesichtsbehandlung</option></select></label>
     <label>Wunschtag<select id="date"><option value="">Flexibel</option></select></label>
@@ -149,21 +155,21 @@
   <a class="tel" href="tel:+41782106167"><svg class="ic phone" aria-hidden="true" viewBox="0 0 24 24"><use href="#phone"/></svg> 078 210 61 67 anrufen</a>
 </dialog>
 <dialog id="viewer" aria-labelledby="viewer-title">
-  <button class="round close" data-close aria-label="Schliessen"><svg class="ic close" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+  <button class="round close" data-close aria-label="Schliessen"><svg class="ic xmark" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
   <img src="assets/bordeaux.webp" alt="">
-  <div><h3 id="viewer-title">Nail Art</h3><div class="arrows"><button class="round" id="back" aria-label="Zurück"><svg class="ic left" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button><button class="round" id="forward" aria-label="Weiter"><svg class="ic arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div></div>
+  <div class="viewer-caption"><h3 id="viewer-title" aria-live="polite">Nail Art</h3><div class="arrows"><button class="round" id="back" aria-label="Zurück"><svg class="ic left" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button><button class="round" id="forward" aria-label="Weiter"><svg class="ic arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div><a class="button" href="#kontakt" data-book="photo">Diesen Look anfragen <svg class="ic north" aria-hidden="true" viewBox="0 0 24 24"><use href="#north"/></svg></a></div>
 </dialog>
-<dialog id="notice" aria-labelledby="notice-title"><button class="round close" data-close aria-label="Schliessen"><svg class="ic close" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
-  <h2 id="notice-title">Zum <em>Entwurf</em></h2>
+<dialog id="notice" aria-labelledby="notice-title"><button class="round close" data-close aria-label="Schliessen"><svg class="ic xmark" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+  <h2 id="notice-title">Zum Entwurf</h2>
   <p>Dieser Gestaltungsvorschlag für SamahBeauty wurde von Fares für eine Präsentation erstellt. Die offizielle Freigabe durch das Studio steht aus.</p>
   <p>Samah Beauty, Inh. Qasimi<br>Industriestrasse 3, 6005 Luzern<br><a href="tel:+41782106167">078 210 61 67</a></p>
   <p>Die sechs Fotos stammen aus der <a href="https://www.google.com/maps/place/SamahBeauty/@47.0422551,8.3111312,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhC9KoNI8YoRC_ccy9Kv8XZj!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb6G5OfsxgEDsbScZImUlyrNxzrIqtZ9CZL9gf6WJSCssPNUO6oYiB-in9G-gC2K7aegrP6jftXvk4L9tZ5WDNqpUtNLYNnsK3euioqdUh9CjUpg_s_EhaMkTQLGfu6_mnPzlc57VqlDnKaj%3Dw298-h298-k-no!7i1200!8i1200!4m18!1m8!3m7!1s0x478ffde20f437f73:0x5beb15e134cd8765!2sSamahBeauty!8m2!3d47.0422551!4d8.3111312!10e5!16s%2Fg%2F11y_cnsmz6!3m8!1s0x478ffde20f437f73:0x5beb15e134cd8765!8m2!3d47.0422551!4d8.3111312!10e5!14m1!1BCgIgARICEAE!16s%2Fg%2F11y_cnsmz6" target="_blank" rel="noopener noreferrer">Inhabergalerie von SamahBeauty auf Google Maps</a>. Die Bildrechte bleiben bei den jeweiligen Rechteinhabern. Die Nutzungsfreigabe für diese Vorschau ist noch offen.</p>
   <p>Bitte bestätige das aktuelle Angebot und die Preise direkt mit dem Studio. Termine werden erst nach einer Zusage verbindlich.</p>
 </dialog>
-<dialog id="privacy" aria-labelledby="privacy-title"><button class="round close" data-close aria-label="Schliessen"><svg class="ic close" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+<dialog id="privacy" aria-labelledby="privacy-title"><button class="round close" data-close aria-label="Schliessen"><svg class="ic xmark" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
   <h2 id="privacy-title">Datenschutz</h2>
   <p>Die öffentliche Vorschau liegt auf GitHub Pages. GitHub protokolliert dabei IP-Adressen zu Sicherheitszwecken. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener noreferrer" target="_blank">Informationen von GitHub</a></p>
-  <p>Diese Website bindet weder Tracker noch externe Schriftarten ein. Deine Auswahl für den Termin bleibt im Browser. «SMS öffnen» öffnet deine Nachrichten-App mit einem Entwurf. Erst wenn du die Nachricht dort abschickst, geht sie an das Studio. Beim Kopieren wird der Text in der Zwischenablage abgelegt.</p>
+  <p>Diese Website bindet weder Tracker noch externe Schriftarten ein. Die Auswahl für deinen Termin bleibt im Browser. Bei einer Anfrage zu einem Foto enthält die SMS einen öffentlichen Link zu diesem Motiv. «SMS öffnen» öffnet deine Nachrichten-App mit einem Entwurf. Erst wenn du die Nachricht dort abschickst, geht sie an das Studio. Beim Kopieren wird der Text in der Zwischenablage abgelegt.</p>
   <p>Die Karten- und Fotolinks öffnen Google Maps erst nach deinem Klick. Dann gelten die <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzhinweise von Google</a>.</p>
 </dialog>
 </body>

@@ -7,6 +7,14 @@
  const move=()=>gs&&!reduce.matches;
  const menu=$('#menu'), nav=$('#nav'), header=$('header');
  const mobile=matchMedia('(max-width:940px)');
+ // Keep the focus order aligned with the photo, then the treatment list.
+ const servicePhoto=$('.service-pic'), compact=matchMedia('(max-width:760px)');
+ function placePhoto(){
+   if(compact.matches)$('.section-title').after(servicePhoto);
+   else $('.offer').before(servicePhoto);
+ }
+ placePhoto();
+ compact.addEventListener('change',placePhoto);
  function toggle(open){
    header.classList.toggle('expanded',open);
    menu.setAttribute('aria-expanded',String(open));
@@ -29,71 +37,97 @@
      origin=null;
    },{passive:true});
  }
- const photos=all('.art img'), labels=['Nail Art','Wimpern','Blüten'], play=$('.auto');
- let index=0,paused=false,onscreen=true,timer;
+ const gallery=all('[data-photo]'),viewer=$('#viewer'),strip=$('.strip');
+ const photoName=i=>gallery[i].nextElementSibling.textContent;
+ const serviceFor=['Nail Art','Wimpernverlängerung','Maniküre','Nail Art','Haarverlängerung','Haarverlängerung'];
+ const cover=[
+   {photo:3,lines:['Schleifen in','Bordeaux'],text:$('.lead').textContent},
+   {photo:1,lines:['Volle','Wimpern'],text:'Dicht am Ansatz, fein gefächert an den Spitzen. Der längere Aussenwinkel betont die Form des Auges.'},
+   {photo:2,lines:['French','in Gold'],text:'Eine schmale Goldlinie folgt der Nagelspitze. Das transparente Rosé lässt die langen Nägel besonders fein wirken.'}
+ ];
+ const stage=$('.stage'),photos=all('.art img'),samples=all('[data-sample]'),play=$('.auto');
+ let index=0,playing=false,onscreen=true,timer,transition;
  function schedule(){
    clearTimeout(timer);
-   if(!paused&&onscreen&&!document.hidden&&!reduce.matches&&!$('dialog[open]')&&!header.classList.contains('expanded'))timer=setTimeout(()=>advance(1),3000);
- }
- function advance(dir){
-   const prev=photos[index];
-   index=(index+dir+photos.length)%photos.length;
-   const next=photos[index];
-   gs?.killTweensOf(photos);
-   photos.forEach(p=>{
-     p.classList.toggle('shown',p===next);
-     p.setAttribute('aria-hidden',String(p!==next));
-     p.style.cssText='';
-   });
-   if(move()){
-     prev.style.opacity=1;next.style.zIndex=1;
-     gs.fromTo(next,{opacity:0,scale:1.042},{opacity:1,scale:1,ease:'sine.inOut',duration:1.04,overwrite:true,onComplete:()=>{next.style.cssText='';prev.style.cssText=''}});
+   if(playing&&onscreen&&!document.hidden&&!reduce.matches&&!$('dialog[open]')&&!header.classList.contains('expanded')){
+     timer=setTimeout(()=>show(index+1),3000);
    }
+ }
+ function autoplay(value){
+   playing=value&&!reduce.matches;
+   play.hidden=reduce.matches;
+   play.setAttribute('aria-label',playing?'Bildwechsel pausieren':'Bildwechsel starten');
+   $('use',play).setAttribute('href',playing?'#pause':'#play');
+   $('.words').setAttribute('aria-live',playing?'off':'polite');
+   schedule();
+ }
+ function resetCover(){
+   transition?.kill();
+   for(const p of photos)p.style.cssText='';
+   $('.words').style.cssText='';
+ }
+ function show(number){
+   const prev=photos[index];
+   index=gs?gs.utils.wrap(0,cover.length,number):(number+cover.length)%cover.length;
+   const next=photos[index],look=cover[index];
+   resetCover();
+   photos.forEach((p,i)=>{
+     p.classList.toggle('shown',i===index);
+     p.setAttribute('aria-hidden',String(i!==index));
+     samples[i].setAttribute('aria-pressed',String(i===index));
+   });
+   $('#label').replaceChildren(look.lines[0]+' ',document.createElement('br'),look.lines[1]);
+   $('.lead').textContent=look.text;
    $('#num').textContent='0'+(index+1);
-   $('.caption i').style.transform='translateX('+(index*100)+'%)';
-   $('#label').textContent=labels[index];
+   $('#zoom').setAttribute('aria-label',photoName(look.photo)+' vergrössern');
+   if(move()&&next!==prev){
+     prev.style.visibility='visible';
+     next.style.zIndex='1';
+     transition=gs.timeline({onComplete:()=>{next.style.cssText='';prev.style.cssText=''}});
+     transition.fromTo(next,{opacity:0,scale:1.028},{opacity:1,scale:1,duration:.58,ease:'power2.out'})
+       .fromTo('.words',{y:10,opacity:.45},{y:0,opacity:1,duration:.36,ease:'power3.out',clearProps:'opacity,transform'},0);
+   }
    schedule();
  }
- play.addEventListener('click',()=>{
-   paused=!paused;
-   play.setAttribute('aria-label',paused?'Bildwechsel starten':'Bildwechsel pausieren');
-   $('use',play).setAttribute('href',paused?'#play':'#pause');
-   schedule();
+ function manual(number){autoplay(false);show(number)}
+ samples.forEach((b,i)=>b.onclick=()=>manual(i));
+ play.addEventListener('click',()=>autoplay(!playing));
+ $('[data-prev]').onclick=()=>manual(index-1);
+ $('[data-next]').onclick=()=>manual(index+1);
+ $('#zoom').onclick=()=>display(cover[index].photo);
+ swipe(stage,dir=>manual(index+dir));
+ stage.addEventListener('keydown',e=>{
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+     e.preventDefault();manual(index+(e.key==='ArrowLeft'?-1:1));
+   }
  });
- $('[data-prev]').onclick=()=>advance(-1);
- $('[data-next]').onclick=()=>advance(1);
- swipe($('.stage'),advance);
- $('.stage').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')advance(-1);if(e.key==='ArrowRight')advance(1)});
- function syncVisibility(){
-   const visible=$('#behandlungen').getBoundingClientRect().top>innerHeight*.38;
-   if(visible!==onscreen){onscreen=visible;schedule()}
+ stage.addEventListener('focusin',e=>{if(e.target!==play)autoplay(false)});
+ for(const area of all('.art,.intro,.samples'))area.addEventListener('pointerenter',()=>autoplay(false));
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;schedule()},{threshold:.1}).observe($('.art'));
  }
- document.addEventListener('scroll',syncVisibility,{passive:true});
- window.addEventListener('resize',syncVisibility,{passive:true});
- syncVisibility();
  new MutationObserver(schedule).observe(menu,{attributes:true,attributeFilter:['aria-expanded']});
  document.addEventListener('visibilitychange',schedule);
- reduce.addEventListener('change',()=>{if(reduce.matches){gs?.killTweensOf(photos);photos.forEach(p=>p.style.cssText='')}schedule()});
- schedule();
+ reduce.addEventListener('change',()=>{resetCover();autoplay(false)});
+ autoplay(false);
+
+ // Natural scroll brings the lookbook up over the cover. Keep the photo in frame.
  if(gs&&window.ScrollTrigger){
    gs.registerPlugin(ScrollTrigger);
    ScrollTrigger.config({ignoreMobileResize:true});
-   const mm=gs.matchMedia();
-   mm.add('(prefers-reduced-motion: no-preference)',()=>{
-     const hero=$('.hero');
-     const measure=()=>hero.style.setProperty('--anchor',Math.min(0,innerHeight-hero.offsetHeight)+'px');
-     measure();window.addEventListener('resize',measure);
-     gs.fromTo('.words > *',{y:12,opacity:.15},{y:0,opacity:1,duration:.68,ease:'power2.out',stagger:.055,clearProps:'opacity,transform'});
-     gs.to('.flourish',{rotation:-11,yPercent:-7,ease:'none',scrollTrigger:{trigger:'#behandlungen',start:'top bottom',end:'top top',scrub:true}});
-     for(const item of all('.panel,footer')){
-       const content=all('.section-title,.service-pic,.choices,.gallery-head,.strip,.where,.times,.closing',item);
-       gs.fromTo(content,{y:34,opacity:.14},{y:0,opacity:1,duration:.85,ease:'power2.out',stagger:.08,clearProps:'transform,opacity',scrollTrigger:{trigger:item,start:'top 91%',once:true}});
-     }
-     document.fonts.ready.then(()=>{measure();ScrollTrigger.refresh()});
-     return ()=>window.removeEventListener('resize',measure);
+   gs.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
+     const measure=()=>stage.style.setProperty('--anchor',Math.min(0,innerHeight-stage.offsetHeight)+'px');
+     measure();
+     const observer=new ResizeObserver(measure);
+     observer.observe(stage);
+     gs.to('.art',{yPercent:()=>compact.matches?0:-3,ease:'none',scrollTrigger:{invalidateOnRefresh:true,
+       trigger:'#galerie',start:'top bottom',end:'top top',scrub:true,onRefresh:measure
+     }});
+     return ()=>{observer.disconnect();stage.style.removeProperty('--anchor')};
    });
  }
  function open(box){
+   autoplay(false);
    toggle(false);
    box.showModal();box.scrollTop=0;schedule();
    if(move())gs.fromTo(box,{opacity:.4,y:16},{opacity:1,y:0,duration:.28,ease:'power2.out',clearProps:'transform,opacity',overwrite:true});
@@ -108,14 +142,13 @@
    });
  }
  for(const b of all('[data-open]'))b.onclick=()=>open(document.getElementById(b.dataset.open));
- const gallery=all('[data-photo]'),viewer=$('#viewer'),strip=$('.strip');
  let viewed=0;
  function setPhoto(i){
    viewed=(i+gallery.length)%gallery.length;
    const photo=$('img',gallery[viewed]);
    const large=$('img',viewer);
    large.src=photo.src;large.alt=photo.alt;
-   $('#viewer-title').textContent=gallery[viewed].nextElementSibling.textContent;
+   $('#viewer-title').textContent=photoName(viewed);
  }
  function display(i){setPhoto(i);open(viewer)}
  gallery.forEach((btn,i)=>btn.addEventListener('click',()=>display(i)));
@@ -130,21 +163,41 @@
      strip.scrollTo({left:x,behavior:reduce.matches?'instant':'smooth'});
    };
  }
+ // The six permanent fragments identify motifs, never visitors or appointment details.
+ const fragments=['blueten','wimpern','gold','bordeaux','extensions','bondings'];
+ const preview='https://farusi0801-oss.github.io/samahbeauty-vorschau/';
+ function openLinkedPhoto(){
+   const id=fragments.indexOf(location.hash.slice(1));
+   if(id<0||$('dialog[open]:not(#viewer)'))return;
+   if(viewer.open)setPhoto(id);
+   else display(id);
+ }
+ window.addEventListener('hashchange',openLinkedPhoto);
+ // On WebKit, the dialog's close event can run after the next navigation.
+ new MutationObserver(()=>{
+   if(!viewer.open&&fragments.includes(location.hash.slice(1))){
+     history.replaceState(null,'',location.href.split('#')[0]);
+   }
+ }).observe(viewer,{attributes:true,attributeFilter:['open']});
+ openLinkedPhoto();
+
  const tabs=all('[data-service]'),copyText=[
    $('#about').textContent,
-   'Kirschrote Schleifen, schimmernde Spitzen oder zarte Blüten? Bring ein Foto von deinem Wunschdesign mit. Die passende Länge und den Aufwand klären wir vor dem Termin.',
-   'Von einem dezenten Schwung bis zum dichten Wimpernfächer. Sag uns, welche Länge und Fülle du dir wünschst und ob du bereits Extensions trägst.',
-   'Du möchtest mehr Länge oder Fülle? Für die Beratung helfen ein Foto deiner aktuellen Haarfarbe und ein Beispiel deiner Wunschlänge.'
+   'Feine Blüten oder eine Schleife in Bordeaux? Öffne ein Motiv im Lookbook, um genau dieses Design anzufragen.',
+   'Länge, Schwung und Fülle bestimmen, wie dicht die Wimpern wirken. Erwähne bei der Anfrage, ob du bereits Extensions trägst.',
+   'Bei diesem Beispiel verbinden feine Bondings die hellen Strähnen mit dem Eigenhaar. Für die Beratung helfen Angaben zu Haarfarbe und Wunschlänge.'
  ];
  let treatment=0;
  const examples=[2,3,1,4];
  function choose(i){
    treatment=i;
+   setLook(null);service.value=serviceFor[examples[i]];
    tabs.forEach((tab,j)=>{tab.tabIndex=i===j?0:-1;tab.setAttribute('aria-selected',String(i===j))});
    $('#info').setAttribute('aria-labelledby','s'+i);
-   $('#about').textContent=copyText[i];$('#info button span').textContent=tabs[i].textContent.trim()+' anfragen';
+   $('#about').textContent=copyText[i];$('#info [data-book] span').textContent=tabs[i].textContent.trim()+' anfragen';
    const src=$('img',gallery[examples[i]]),img=$('.service-pic img');
    img.src=src.src;img.alt=src.alt;
+   $('#inspect').setAttribute('aria-label',photoName(examples[i])+' vergrössern');
    if(move()){
      gs.fromTo(img,{opacity:.55,scale:1.035},{opacity:1,scale:1,duration:.56,ease:'power2.out',overwrite:true});
      gs.fromTo('#info',{opacity:.15,y:8},{opacity:1,y:0,duration:.4,ease:'power2.out',overwrite:true});
@@ -184,22 +237,40 @@
    if(Array.from(period.options).some(o=>o.value===before))period.value=before;
    update();
  }
- let copiedTimer;
+ let copiedTimer,chosen=null;
+ function setLook(i){
+   chosen=i;
+   $('#chosen').hidden=i===null;
+   if(i!==null){
+     service.value=serviceFor[i];
+     $('#chosen img').src=$('img',gallery[i]).src;
+     $('#chosen span').textContent=photoName(i);
+   }
+ }
  function update(){
    const topic=service.value==='Nail Art'?'für Nail Art':'für eine '+(service.value||'Beratung');
+   const reference=chosen===null?'':'\nMein Wunschmotiv «'+photoName(chosen)+'»\n'+preview+'#'+fragments[chosen];
    const wish=[day.value?'am '+day.value:'',period.value].filter(Boolean).join(' ');
-   const note='Grüezi SamahBeauty, ich möchte einen Termin '+topic+' anfragen.'+(wish?' Mir würde es '+wish+' passen.':' Wann wäre etwas frei?')+' Wie lange dauert der Termin und was kostet er? Vielen Dank!';
+   const timing=wish?'hätten Sie '+wish+' einen Termin ':'wann hätten Sie einen Termin ';
+   const note='Grüezi SamahBeauty, '+timing+topic+'? Was kostet die Behandlung und wie lange dauert sie? Vielen Dank!'+reference;
    draft.textContent=note;
-   sms.setAttribute('href','sms:+41782106167?body='+encodeURIComponent(note));
+   const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+   sms.setAttribute('href','sms:+41782106167'+(apple?'&':'?')+'body='+encodeURIComponent(note));
    copyBtn.textContent='Text kopieren';
  }
  day.addEventListener('change',periods);
- service.addEventListener('change',update);period.addEventListener('change',update);
+ $('#clear-look').onclick=()=>{setLook(null);update();service.focus()};
+ service.addEventListener('change',()=>{setLook(null);update()});
+ period.addEventListener('change',update);
  for(const btn of all('[data-book]')){
    btn.addEventListener('click',e=>{
      if(!form.showModal)return;
      e.preventDefault();
-     if(btn.dataset.book==='service')service.selectedIndex=treatment+1;
+     switch(btn.dataset.book){
+       case 'featured': setLook(cover[index].photo);break;
+       case 'photo': setLook(viewed);viewer.close();break;
+       case 'service': setLook(null);service.value=serviceFor[examples[treatment]];break;
+     }
      dates();open(form);
    });
  }
